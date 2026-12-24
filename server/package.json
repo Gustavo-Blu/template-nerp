@@ -8,7 +8,8 @@
     "seed": "node db/seed.js",
     "dev:server": "nodemon index.js",
     "prisma:generate": "prisma generate",
-    "prisma:migrate": "prisma migrate dev"
+    "prisma:migrate": "prisma migrate dev",
+    "postinstall": "npm run prisma:generate && npm run prisma:migrate"
   },
   "keywords": [],
   "author": "",
