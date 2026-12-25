@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import heroImg from './assets/hero.png';
 import reactLogo from './assets/react.svg';
 import viteLogo from './assets/vite.svg';
+const API_URL = import.meta.env.VITE_API_URL;
 import './Homepage.css';
 
 const Homepage = () => {
@@ -9,11 +10,11 @@ const Homepage = () => {
   const [greeting, setGreeting] = useState('');
 
   useEffect(() => {
-    fetch('http://localhost:1337/hello')
+    fetch(`${API_URL}/hello`)
       .then((res) => res.json())
       .then((data) => setMessage(data.message));
 
-    fetch('http://localhost:1337/api/greetings/6')
+    fetch(`${API_URL}/api/greetings/6`)
       .then((res) => res.json())
       .then((data) => setGreeting(data.message));
   }, []);
