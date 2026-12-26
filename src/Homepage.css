@@ -17,6 +17,16 @@
   }
 }
 
+#greeting-button {
+  width: 200px;
+  height: 50px;
+  font-size: large;
+  margin-top: 10px;
+  color: var(--accent);
+  border-radius: 10px;
+  cursor: pointer;
+}
+
 .hero {
   position: relative;
 

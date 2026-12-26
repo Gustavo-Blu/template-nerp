@@ -7,17 +7,26 @@ import './Homepage.css';
 
 const Homepage = () => {
   const [message, setMessage] = useState('');
-  const [greeting, setGreeting] = useState('');
+  const [greetings, setGreetings] = useState([]);
+  const [currGreeting, setCurrGreeting] = useState('');
 
   useEffect(() => {
     fetch(`${API_URL}/hello`)
       .then((res) => res.json())
       .then((data) => setMessage(data.message));
 
-    fetch(`${API_URL}/api/greetings/6`)
+    fetch(`${API_URL}/api/greetings`)
       .then((res) => res.json())
-      .then((data) => setGreeting(data.message));
+      .then((data) => {
+        setGreetings(data);
+        setCurrGreeting(data[0]?.message || '');
+      });
   }, []);
+
+  const getNewGreeting = () => {
+    const newIdx = Math.floor(Math.random() * greetings.length);
+    setCurrGreeting(greetings[newIdx].message || '');
+  };
 
   return (
     <>
@@ -34,7 +43,14 @@ const Homepage = () => {
           </p>
         </div>
         <p>Message From Server: {message}</p>
-        {greeting.length && <p>{greeting}</p>}
+        {greetings?.length && (
+          <div>
+            <p>{currGreeting}</p>
+            <button id="greeting-button" onClick={() => getNewGreeting()}>
+              New Greeting
+            </button>
+          </div>
+        )}
       </section>
 
       <div className="ticks"></div>
